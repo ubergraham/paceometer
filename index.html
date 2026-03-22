@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Dial Visualizations</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive Speed Dial Dashboard</h1>
+
+        <div class="dashboard">
+            <!-- Top Left: Speedometer -->
+            <div class="dial-panel">
+                <h2>Speedometer</h2>
+                <canvas id="speedometer" width="300" height="300"></canvas>
+                <div class="slider-container">
+                    <label for="speedSlider">Speed (mph):</label>
+                    <input type="range" id="speedSlider" min="0" max="120" value="30" class="slider">
+                    <span id="speedValue">30</span>
+                </div>
+            </div>
+
+            <!-- Top Right: Paceometer -->
+            <div class="dial-panel">
+                <h2>Paceometer</h2>
+                <p class="subtitle">Time Saved (100 km distance)</p>
+                <canvas id="paceometer" width="300" height="300"></canvas>
+                <div class="info-box">
+                    <p>Time at baseline: <span id="baselineTime">0.67 hrs</span></p>
+                    <p>Time at current speed: <span id="currentTime">0.67 hrs</span></p>
+                    <p><strong>Time saved: <span id="timeSaved">0 min</span></strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- Bottom Left: MRI-ometer -->
+            <div class="dial-panel">
+                <h2>MRI-ometer</h2>
+                <p class="subtitle">MRIs per Day</p>
+                <canvas id="mrimeter" width="300" height="300"></canvas>
+                <div class="slider-container">
+                    <label for="mriSlider">Daily MRIs:</label>
+                    <input type="range" id="mriSlider" min="0" max="50" value="10" class="slider">
+                    <span id="mriValue">10</span>
+                </div>
+            </div>
+
+            <!-- Bottom Right: Cancer-ometer -->
+            <div class="dial-panel">
+                <h2>Cancer-ometer</h2>
+                <p class="subtitle">Brain Tumors Diagnosed</p>
+                <canvas id="cancerometer" width="300" height="300"></canvas>
+                <div class="info-box">
+                    <p>Tumors detected per day: <span id="tumorsDetected">1.5</span></p>
+                    <p>Detection rate: <span id="detectionRate">15%</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="gauge.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
